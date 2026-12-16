@@ -7,7 +7,8 @@
       content="width=device-width,initial-scale=1,viewport-fit=cover"
     />
     <link rel="stylesheet" href="assets/fonts.css" />
-    <link rel="stylesheet" href="assets/style.css" />
+    <link rel="stylesheet" href="assets/style.css?v=4" />
+    <link rel="stylesheet" href="assets/showcase.css?v=4" />
     <title>Разработка сайтов и Telegram-ботов в Бийске — EGOR DIGITAL</title>
     <meta
       name="description"
@@ -45,7 +46,7 @@
     />
     <meta
       property="og:description"
-      content="Разработка сайтов, ботов и Mini Apps. Проекты EVOLIFT и PLOTNIKOV."
+      content="Разработка сайтов, ботов и Mini Apps. Попробуйте EVOLIFT 2.1 и посмотрите каталог мастерской PLOTNIKOV."
     />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -87,8 +88,16 @@
       }
     </script>
 
-    <script defer src="assets/main.js"></script>
-    <script defer src="assets/emblem.js?v=2"></script>
+    <script defer src="assets/main.js?v=4"></script>
+    <script defer src="assets/evolift.js?v=4"></script>
+    <script defer src="assets/emblem.js?v=4"></script>
+    <noscript>
+      <style>
+        .project-actions button,.project .jump,.gym-cover .devices {display:none}
+        .project .cover {pointer-events:none}
+        .project .gym-cover {background:url(assets/pace.webp) center/cover}
+      </style>
+    </noscript>
   </head>
   <body id="top">
     <a class="skip" href="#main">К содержанию</a>
@@ -108,16 +117,7 @@
           <a href="#work">Работы</a><a href="#services">Услуги</a
           ><a href="#about">Обо мне</a><a href="#contact">Контакты</a>
         </nav>
-        <a class="btn lime" href="#contact"
-          >Обсудить проект<svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            aria-hidden="true"
-          >
-            <path d="M5 19 19 5M5 5H19V19" /></svg
-        ></a>
+        <a class="btn lime" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg> Обсудить проект</a>
       </div>
     </header>
     <main id="main">
@@ -128,30 +128,13 @@
           </div>
           <h1>Сайты и<br />приложения<br /><em>для бизнеса.</em></h1>
           <p>
-            Создаю сайты и интернет-магазины, Telegram-ботов и Mini Apps.
-            Помогаю вашим клиентам выбрать товар, записаться на услугу и сделать
-            заказ.
+            Разрабатываю интернет-магазины, сайты с онлайн-записью
+            и сервисы в Telegram. Сам проектирую интерфейс, пишу код
+            и помогаю с запуском.
           </p>
           <div class="actions">
-            <a class="btn lime" href="#contact"
-              >Обсудить проект<svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                aria-hidden="true"
-              >
-                <path d="M5 19 19 5M5 5H19V19" /></svg></a
-            ><a class="btn" href="#work"
-              >Смотреть работы<svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                aria-hidden="true"
-              >
-                <path d="M12 3V21M4 13L12 21L20 13" /></svg
-            ></a>
+            <a class="btn lime" href="#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg> Смотреть работы</a>
+            <button type="button" class="btn" data-match hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg> Подобрать формат</button>
           </div>
         </div>
         <div class="art">
@@ -253,6 +236,9 @@
                 /></svg
               >Вращайте</span
             >
+            <button class="explode" hidden aria-pressed="false" title="Разобрать 3D-модель на слои">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg> Слои
+            </button>
             <button class="wire" hidden aria-pressed="false">
               <svg
                 viewBox="0 0 24 24"
@@ -284,171 +270,66 @@
         </div>
       </div>
       <section class="wrap" id="work">
-        <div class="label">[ 01 ] &nbsp; / &nbsp; Портфолио</div>
-        <h2>Избранные проекты<em>.</em></h2>
+        <div class="project-head">
+          <h2>Избранные проекты<em>.</em></h2>
+          <div class="project-links" aria-label="Перейти к проекту">
+            <a href="#evolift">EVOLIFT 2.1</a>
+            <a href="#plotnikov">PLOTNIKOV</a>
+          </div>
+        </div>
         <div class="projects">
-          <article>
-            <button
-              class="cover evo"
-              data-case="evo"
-              aria-label="Свой продукт — смотреть кейс EVOLIFT"
-            >
-              <span class="badge">Свой продукт</span
-              ><span class="devices"
-                ><img
-                  src="assets/nutrition.webp"
-                  srcset="
-                    assets/nutrition-s.webp 340w,
-                    assets/nutrition.webp   601w
-                  "
-                  sizes="(max-width:760px) 30vw, 15vw"
-                  width="601"
-                  height="1300"
-                  loading="lazy"
-                  alt="" /><img
-                  src="assets/home.webp"
-                  srcset="assets/home-s.webp 340w, assets/home.webp 601w"
-                  sizes="(max-width:760px) 30vw, 15vw"
-                  width="601"
-                  height="1300"
-                  loading="lazy"
-                  alt="" /><img
-                  src="assets/workouts.webp"
-                  srcset="
-                    assets/workouts-s.webp 340w,
-                    assets/workouts.webp   601w
-                  "
-                  sizes="(max-width:760px) 30vw, 15vw"
-                  width="601"
-                  height="1300"
-                  loading="lazy"
-                  alt="" /></span
-              ><span class="jump"
-                ><svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  aria-hidden="true"
-                >
-                  <path d="M5 19 19 5M5 5H19V19" /></svg
-              ></span>
-            </button>
-            <div class="row">
-              <h3>EVOLIFT</h3>
-              <button data-case="evo">
-                Смотреть кейс
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  aria-hidden="true"
-                >
-                  <path d="M2 12H22M12 2V22" />
-                </svg>
-              </button>
+          <article id="evolift" class="project fitness">
+            <div class="project-copy">
+              <div class="label">Свой продукт &nbsp; / &nbsp; Web и Telegram</div>
+              <h3>EVOLIFT <em>2.1</em></h3>
+              <p>Фитнес-дневник для тренировок и питания. В зале можно записывать подходы без сети, а после тренировки — сравнивать нагрузку по неделям.</p>
+              <div class="project-actions">
+                <button class="btn lime" data-case="evo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg> Попробовать демо</button>
+                <a class="text-btn" href="https://egor6635ye-bot.github.io/evolift/" target="_blank" rel="noopener noreferrer">Открыть приложение</a>
+              </div>
+              <a class="bot-link" href="https://t.me/EVOLIFT_fit_bot" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg> Запустить в Telegram</a>
             </div>
-            <p>
-              Фитнес в Telegram. Тренировки, питание и игровой прогресс в одном
-              Mini App.
-            </p>
-            <a
-              class="inline"
-              href="https://t.me/EVOLIFT_fit_bot"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Открыть в Telegram
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                aria-hidden="true"
-              >
-                <path d="M5 19 19 5M5 5H19V19" /></svg
-            ></a>
+            <button type="button" class="cover gym-cover" data-case="evo" aria-label="Открыть интерактивный кейс EVOLIFT 2.1">
+              <svg class="evo-mark" viewBox="0 0 46 36" aria-hidden="true"><path d="M10 2h35L38 10H7Z M6 14h30l-7 8H3Z M2 26h25l-7 8H0Z"/></svg>
+              <span class="devices" aria-hidden="true">
+                <span class="phone rear" data-poster="stats"></span>
+                <span class="phone front" data-poster="home"></span>
+              </span>
+              <span class="jump"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></span>
+            </button>
           </article>
-          <article>
-            <button
-              class="cover plot"
-              data-case="plot"
-              aria-label="Демо-сайт — смотреть кейс PLOTNIKOV"
-            >
-              <span class="badge">Демо-сайт</span
-              ><span class="devices"
-                ><img
-                  src="assets/desk.webp"
-                  srcset="assets/desk-s.webp 840w, assets/desk.webp 1850w"
-                  sizes="(max-width:760px) 72vw, 36vw"
-                  width="1850"
-                  height="1195"
-                  loading="lazy"
-                  alt="" /><img
-                  src="assets/mobile.webp"
-                  srcset="assets/mobile-s.webp 340w, assets/mobile.webp 601w"
-                  sizes="(max-width:760px) 20vw, 10vw"
-                  width="601"
-                  height="1300"
-                  loading="lazy"
-                  alt="" /></span
-              ><span class="jump"
-                ><svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  aria-hidden="true"
-                >
-                  <path d="M5 19 19 5M5 5H19V19" /></svg
-              ></span>
-            </button>
-            <div class="row">
+          <article id="plotnikov" class="project wood">
+            <div class="project-copy">
+              <div class="label">Демо-сайт &nbsp; / &nbsp; Каталог мебели</div>
               <h3>PLOTNIKOV</h3>
-              <button data-case="plot">
-                Смотреть кейс
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  aria-hidden="true"
-                >
-                  <path d="M2 12H22M12 2V22" />
-                </svg>
-              </button>
+              <p>Сайт мебельной мастерской в Бийске. Можно подобрать модель по размеру и материалу или начать с фото готового интерьера.</p>
+              <div class="project-actions">
+                <button class="btn" data-case="plot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16"/><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"/><circle cx="13" cy="7" r="1" fill="currentColor"/><rect x="8" y="2" width="14" height="14" rx="2"/></svg> Смотреть кейс</button>
+                <a class="text-btn" href="PLOTNIKOV_preview.html" target="_blank" rel="noopener noreferrer">Открыть демо-сайт</a>
+              </div>
             </div>
-            <p>
-              Сайт мебельной мастерской в Бийске. От выбора модели в каталоге до
-              заявки на расчёт.
-            </p>
-            <a
-              class="inline"
-              href="PLOTNIKOV_preview.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              >Посмотреть демо
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                aria-hidden="true"
-              >
-                <path d="M5 19 19 5M5 5H19V19" /></svg
-            ></a>
+            <button type="button" class="cover plot" data-case="plot" aria-label="Смотреть кейс PLOTNIKOV">
+              <span class="devices">
+                <img src="assets/desk.webp" srcset="assets/desk-s.webp 840w, assets/desk.webp 1850w"
+                  sizes="(max-width:760px) 72vw, 42vw" width="1850" height="1195" loading="lazy" alt="" />
+                <img src="assets/mobile.webp" srcset="assets/mobile-s.webp 340w, assets/mobile.webp 601w"
+                  sizes="(max-width:760px) 20vw, 12vw" width="601" height="1300" loading="lazy" alt="" />
+              </span>
+              <span class="jump"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></span>
+            </button>
           </article>
         </div>
       </section>
       <section class="wrap split" id="services">
         <div>
-          <div class="label">[ 02 ] &nbsp; / &nbsp; Услуги</div>
+          <div class="label">Услуги</div>
           <h2>Чем могу<br />помочь<em>.</em></h2>
+          <button type="button" class="btn" data-match hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></svg> Подобрать формат</button>
         </div>
         <div>
           <details>
             <summary>
-              <span>01</span>Сайт-визитка<svg
+              Сайт-визитка<svg
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -463,20 +344,11 @@
               удобно отправлять клиентам после знакомства.
             </p>
             <a class="inline" data-type="0" href="#contact"
-              >Обсудить проект
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                aria-hidden="true"
-              >
-                <path d="M5 19 19 5M5 5H19V19" /></svg
-            ></a>
+              >Обсудить проект</a>
           </details>
           <details>
             <summary>
-              <span>02</span>Лендинг<svg
+              Лендинг<svg
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -491,20 +363,11 @@
               посетителя к записи или заявке с рекламы.
             </p>
             <a class="inline" data-type="1" href="#contact"
-              >Обсудить проект
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                aria-hidden="true"
-              >
-                <path d="M5 19 19 5M5 5H19V19" /></svg
-            ></a>
+              >Обсудить проект</a>
           </details>
           <details>
             <summary>
-              <span>03</span>Корпоративный сайт<svg
+              Корпоративный сайт<svg
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -519,20 +382,11 @@
               найти нужную услугу, изучить проекты и связаться с отделом.
             </p>
             <a class="inline" data-type="2" href="#contact"
-              >Обсудить проект
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                aria-hidden="true"
-              >
-                <path d="M5 19 19 5M5 5H19V19" /></svg
-            ></a>
+              >Обсудить проект</a>
           </details>
           <details>
             <summary>
-              <span>04</span>Интернет-магазин или каталог<svg
+              Интернет-магазин или каталог<svg
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -547,20 +401,11 @@
               оформить заказ или запросить расчёт.
             </p>
             <a class="inline" data-type="3" href="#contact"
-              >Обсудить проект
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                aria-hidden="true"
-              >
-                <path d="M5 19 19 5M5 5H19V19" /></svg
-            ></a>
+              >Обсудить проект</a>
           </details>
           <details>
             <summary>
-              <span>05</span>Telegram-бот<svg
+              Telegram-бот<svg
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -575,20 +420,11 @@
               прямо в чате.
             </p>
             <a class="inline" data-type="4" href="#contact"
-              >Обсудить проект
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                aria-hidden="true"
-              >
-                <path d="M5 19 19 5M5 5H19V19" /></svg
-            ></a>
+              >Обсудить проект</a>
           </details>
           <details>
             <summary>
-              <span>06</span>Telegram Mini App<svg
+              Telegram Mini App<svg
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -603,20 +439,11 @@
               Например, для личного кабинета, каталога или трекера тренировок.
             </p>
             <a class="inline" data-type="5" href="#contact"
-              >Обсудить проект
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                aria-hidden="true"
-              >
-                <path d="M5 19 19 5M5 5H19V19" /></svg
-            ></a>
+              >Обсудить проект</a>
           </details>
           <details>
             <summary>
-              <span>07</span>Доработка сайта<svg
+              Доработка сайта<svg
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -631,22 +458,13 @@
               интерфейс или подключу новую функцию.
             </p>
             <a class="inline" data-type="6" href="#contact"
-              >Обсудить проект
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                aria-hidden="true"
-              >
-                <path d="M5 19 19 5M5 5H19V19" /></svg
-            ></a>
+              >Обсудить проект</a>
           </details>
         </div>
       </section>
       <section class="wrap split" id="about">
         <div>
-          <div class="label">[ 03 ] &nbsp; / &nbsp; Обо мне</div>
+          <div class="label">Обо мне</div>
           <h2>Я Егор<em>.</em></h2>
           <div class="label">Бийск &nbsp; / &nbsp; Удалённо</div>
         </div>
@@ -657,7 +475,7 @@
           </p>
           <p>
             Я сам продумываю структуру, рисую интерфейс и пишу код. Ещё развиваю
-            собственное фитнес-приложение EVOLIFT в Telegram.
+            собственный фитнес-дневник <a class="product-ref" href="#evolift">EVOLIFT 2.1</a> для браузера и Telegram.
           </p>
           <p>
             В начале работы спрашиваю, что клиенту нужно сделать на сайте. Для
@@ -672,26 +490,22 @@
         </div>
       </section>
       <section class="wrap">
-        <div class="label">[ 04 ] &nbsp; / &nbsp; Процесс</div>
+        <div class="label">Процесс</div>
         <h2>От идеи до запуска<em>.</em></h2>
         <div class="steps">
           <div>
-            <em class="label">01 /</em>
             <h3>Знакомство</h3>
             <p>Обсуждаем продукт, аудиторию и задачу.</p>
           </div>
           <div>
-            <em class="label">02 /</em>
             <h3>Концепция</h3>
             <p>Фиксируем структуру, стиль, стоимость и сроки.</p>
           </div>
           <div>
-            <em class="label">03 /</em>
             <h3>Разработка</h3>
             <p>Собираю интерфейс и показываю рабочие версии.</p>
           </div>
           <div>
-            <em class="label">04 /</em>
             <h3>Передача</h3>
             <p>
               Вместе проверяем проект. После согласования передаю исходники.
@@ -701,7 +515,7 @@
       </section>
       <section class="wrap split">
         <div>
-          <div class="label">[ 05 ] &nbsp; / &nbsp; Вопросы</div>
+          <div class="label">Вопросы</div>
           <h2>До старта<em>.</em></h2>
         </div>
         <div>
@@ -778,7 +592,7 @@
       </section>
       <section class="wrap split" id="contact">
         <div>
-          <div class="label">[ 06 ] &nbsp; / &nbsp; Контакты</div>
+          <div class="label">Контакты</div>
           <h2>Обсудим<br />проект<em>?</em></h2>
           <p>Расскажите о задаче в Telegram или подготовьте сообщение здесь.</p>
           <div class="links">
@@ -787,31 +601,14 @@
               href="https://t.me/gerasuka"
               target="_blank"
               rel="noopener noreferrer"
-              >@gerasuka
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                aria-hidden="true"
-              >
-                <path d="M5 19 19 5M5 5H19V19" /></svg></a
+              >@gerasuka</a
             ><a href="tel:+79635043230">+7 (963) 504-32-30</a
             ><a
               class="inline"
               href="https://github.com/egor6635ye-bot"
               target="_blank"
               rel="noopener noreferrer"
-              >GitHub
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                aria-hidden="true"
-              >
-                <path d="M5 19 19 5M5 5H19V19" /></svg
-            ></a>
+              >GitHub</a>
           </div>
         </div>
         <noscript
@@ -874,15 +671,6 @@
           </p>
           <button class="wide btn lime">
             Подготовить сообщение
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              aria-hidden="true"
-            >
-              <path d="M5 19 19 5M5 5H19V19" />
-            </svg>
           </button>
           <div hidden id="prepared" class="wide">
             <label
@@ -898,15 +686,7 @@
                 id="send"
                 target="_blank"
                 rel="noopener noreferrer"
-                >Открыть Telegram
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  aria-hidden="true"
-                >
-                  <path d="M5 19 19 5M5 5H19V19" /></svg></a
+                >Открыть Telegram</a
               ><button type="button" class="btn" id="copy">Копировать</button>
             </div>
           </div>
@@ -924,16 +704,7 @@
         ><span>EGOR <em>DIGITAL.</em></span></a
       ><span>© 2026 Егор · Бийск, Алтайский край</span
       ><a href="#top"
-        >Наверх
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          aria-hidden="true"
-        >
-          <path d="M5 19 19 5M5 5H19V19" /></svg
-      ></a>
+        >Наверх</a>
     </footer>
     <div class="quick">
       <a href="tel:+79635043230">Позвонить</a
@@ -942,142 +713,67 @@
         href="https://t.me/gerasuka"
         target="_blank"
         rel="noopener noreferrer"
-        >Telegram
-        <svg
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.8"
-          aria-hidden="true"
-        >
-          <path d="M5 19 19 5M5 5H19V19" /></svg
-      ></a>
+        >Telegram</a>
     </div>
     <dialog class="case" id="evo" aria-labelledby="evotitle">
       <div class="topline">
-        <span class="label">Собственный продукт</span
-        ><button aria-label="Закрыть" class="close">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            aria-hidden="true"
-          >
-            <path d="M4 4L20 20M20 4L4 20" />
-          </svg>
+        <span class="label"><span class="wide-demo">Интерактивное демо</span><span class="narrow-demo">EVOLIFT 2.1.0 · Демо</span></span>
+        <button class="share" type="button" data-share="evolift" aria-label="Скопировать ссылку на кейс" title="Скопировать ссылку на кейс">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> <span aria-live="polite">Ссылка на кейс</span>
         </button>
+        <button type="button" aria-label="Закрыть" class="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
-      <div class="inside">
-        <h2 id="evotitle">EVOLIFT</h2>
-        <p class="stack">Telegram Mini Apps · Python · FastAPI</p>
-        <div class="case-body">
-          <div class="gallery">
-            <div class="screens">
-              <button aria-pressed="true" data-shot="home">Главная</button
-              ><button aria-pressed="false" data-shot="workouts">
-                Тренировки</button
-              ><button aria-pressed="false" data-shot="nutrition">
-                Питание
-              </button>
-            </div>
-            <button class="stage" type="button" aria-label="Развернуть экран">
-              <img alt="EVOLIFT — Главная" data-src="assets/home.webp" />
-              <span class="zoom-icon"
-                ><svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.75"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M4 10V4H10 M14 4H20V10 M20 14V20H14 M10 20H4V14"
-                  /></svg
-              ></span>
-            </button>
+      <div class="ev-layout">
+        <div class="ev-show">
+          <div class="phone demo-phone" role="group" aria-label="Демонстрация EVOLIFT"></div>
+        </div>
+        <div class="ev-about">
+          <h2 id="evotitle">EVOLIFT <em>2.1</em></h2>
+          <p class="ev-platform">Версия 2.1.0 · Telegram Mini App · Python · FastAPI</p>
+          <p class="ev-intro">Спроектировал дневник для зала, где часто пропадает связь. Подходы можно записывать без сети, а после тренировки — разбирать результаты на графиках.</p>
+        </div>
+        <div class="ev-guide">
+          <div class="ev-tabs" role="group" aria-label="Экраны приложения">
+            <button data-screen="home" aria-pressed="true">Обзор</button>
+            <button data-screen="gym" aria-pressed="false">Тренировка</button>
+            <button data-screen="food" aria-pressed="false">Питание</button>
+            <button data-screen="stats" aria-pressed="false">Аналитика</button>
           </div>
-          <div class="story">
-            <h3>Идея</h3>
-            <p>Объединить план тренировок и дневник питания внутри Telegram.</p>
-            <h3>Задача</h3>
-            <p>
-              Дать быстрый доступ к сегодняшнему занятию и показать, как
-              меняются результаты от тренировки к тренировке.
-            </p>
-            <h3>Решение</h3>
-            <p>
-              Главный экран сразу предлагает тренировку на сегодня. Во вкладке
-              тренировок можно открыть календарь или выбрать программу. Питание
-              и вода вынесены в отдельный дневник.
-            </p>
-            <h3>Как это работает</h3>
-            <p>
-              Игровые уровни, задания и личные рекорды дополняют дневник.
-              Telegram-бот открывает Mini App, а облачная синхронизация помогает
-              сохранять прогресс. Для части функций нужен Telegram.
-            </p>
-            <div class="actions">
-              <a
-                class="btn lime"
-                href="https://t.me/EVOLIFT_fit_bot"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Telegram-бот
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  aria-hidden="true"
-                >
-                  <path d="M5 19 19 5M5 5H19V19" /></svg></a
-              ><a
-                class="btn"
-                href="https://egor6635ye-bot.github.io/evolift/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Открыть EVOLIFT
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  aria-hidden="true"
-                >
-                  <path d="M5 19 19 5M5 5H19V19" /></svg
-              ></a>
-            </div>
-            <button class="similar inline">
-              Хочу похожий проект
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                aria-hidden="true"
-              >
-                <path d="M5 19 19 5M5 5H19V19" />
-              </svg>
-            </button>
+          <div class="ev-notes" aria-live="polite" aria-atomic="true">
+            <h3></h3><p></p>
+          </div>
+          <div class="ev-reset">
+            <span>Данные для примера</span>
+            <button type="button" data-reset><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg> Сбросить</button>
           </div>
         </div>
+        <div class="ev-more">
+          <div class="actions">
+            <a class="btn lime" href="https://egor6635ye-bot.github.io/evolift/" rel="noopener noreferrer" target="_blank">Открыть EVOLIFT</a>
+            <a class="btn" href="https://t.me/EVOLIFT_fit_bot" rel="noopener noreferrer" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg> Telegram-бот</a>
+          </div>
+          <button class="similar inline">Хочу похожий проект</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="match" aria-labelledby="matchTitle">
+      <div class="topline">
+        <span class="label">Подбор формата</span>
+        <button aria-label="Закрыть" class="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+      <div class="match-inner">
+        <h2 id="matchTitle" tabindex="-1">Что нужно клиентам<em>?</em></h2>
+        <div id="matchBody"></div>
+        <div class="match-back"><button type="button" hidden>Изменить выбор</button></div>
       </div>
     </dialog>
     <dialog class="case" id="plot" aria-labelledby="plottitle">
       <div class="topline">
-        <span class="label">Демонстрационная разработка</span
-        ><button aria-label="Закрыть" class="close">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            aria-hidden="true"
-          >
-            <path d="M4 4L20 20M20 4L4 20" />
-          </svg>
+        <span class="label">Демо-сайт</span>
+        <button class="share" type="button" data-share="plotnikov" aria-label="Скопировать ссылку на кейс" title="Скопировать ссылку на кейс">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg> <span aria-live="polite">Ссылка на кейс</span>
         </button>
+        <button type="button" aria-label="Закрыть" class="close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
       </div>
       <div class="inside">
         <h2 id="plottitle">PLOTNIKOV</h2>
@@ -1136,28 +832,10 @@
                 href="PLOTNIKOV_preview.html"
                 target="_blank"
                 rel="noopener noreferrer"
-                >Открыть демо-сайт
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  aria-hidden="true"
-                >
-                  <path d="M5 19 19 5M5 5H19V19" /></svg
-              ></a>
+                >Открыть демо-сайт</a>
             </div>
             <button class="similar inline">
               Хочу похожий проект
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8"
-                aria-hidden="true"
-              >
-                <path d="M5 19 19 5M5 5H19V19" />
-              </svg>
             </button>
           </div>
         </div>

@@ -254,46 +254,173 @@ viewer.onkeydown = (e) => {
   }
 };
 
-const galleries = new Map();
-let generated = "";
-all("[data-case]").forEach(
-  (btn) =>
-    (btn.onclick = () => {
-      const d = $("#" + btn.dataset.case);
-      d.showModal();
-      galleries.get(d)(0);
-      d.scrollTop = 0;
-    }),
-);
-all("dialog.case").forEach((d) => {
-  galleries.set(d, gallery(d));
-  d.querySelector(".close").onclick = () => d.close();
-  d.addEventListener("click", (e) => {
-    const r = d.getBoundingClientRect();
-    if (
-      e.target === d &&
-      (e.clientX < r.left ||
-        e.clientX > r.right ||
-        e.clientY < r.top ||
-        e.clientY > r.bottom)
-    )
-      d.close();
-  });
-  d.querySelector(".similar").onclick = () => {
-    d.close();
-    resetPreview();
-    type.selectedIndex = d.id === "evo" ? 5 : 3;
-    const ref = d.querySelector("h2").textContent;
-    if (!task.value.trim() || task.value === generated) {
-      generated = task.value = "Интересует проект в стилистике " + ref + ". ";
-      validate(task);
-    }
-    location.hash = "contact";
-    form.scrollIntoView({ block: "start" });
-    person.focus({ preventScroll: true });
-  };
-});
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
+let generated = "";
+function startBrief(kind, description) {
+  resetPreview();
+  type.selectedIndex = kind;
+  if (!task.value.trim() || task.value === generated) {
+    task.value = generated = description;
+    validate(task);
+  }
+  location.hash = "contact";
+  form.scrollIntoView({block: "start"});
+  person.focus({preventScroll: true});
+}
+
+// Keep direct case links independent of the anchors used to jump between cards.
+const projects = { evolift: $("#evo"), plotnikov: $("#plot") };
+const plotGallery = gallery(projects.plotnikov);
+function caseRoute() {
+  const name = location.hash.slice("#case-".length);
+  return location.hash.startsWith("#case-") && Object.hasOwn(projects, name)
+    ? name : null;
+}
+function showCase(key) {
+  const dialog = projects[key];
+  if (dialog.open) return;
+  if (key === "plotnikov") plotGallery(0);
+  dialog.showModal();
+  dialog.scrollTop = 0;
+  dialog.querySelector(".close").focus({preventScroll:true});
+}
+function fromLocation() {
+  const key = caseRoute();
+  for (const [name, dialog] of Object.entries(projects)) {
+    if (name !== key && dialog.open) {
+      if (viewer.open) viewer.close();
+      dialog.close();
+    }
+  }
+  if (key) {
+    document.getElementById(key).scrollIntoView({behavior: "instant"});
+    showCase(key);
+  }
+}
+function outsideClose(dialog) {
+  dialog.addEventListener("click", e => {
+    const r = dialog.getBoundingClientRect();
+    if (e.target === dialog && (e.clientX < r.left || e.clientX > r.right ||
+      e.clientY < r.top || e.clientY > r.bottom)) dialog.close();
+  });
+  dialog.querySelector(".close").onclick = () => dialog.close();
+}
+for (const trigger of all("[data-case]")) {
+  trigger.onclick = () => {
+    const key = trigger.dataset.case === "evo" ? "evolift" : "plotnikov";
+    history.pushState({caseReturn: location.hash}, "", "#case-" + key);
+    showCase(key);
+  };
+}
+for (const [key, dialog] of Object.entries(projects)) {
+  outsideClose(dialog);
+  dialog.addEventListener("close", () => {
+    if (caseRoute() !== key) return;
+    const hash = history.state?.caseReturn ?? "#" + key;
+    history.replaceState(null, "", location.pathname + location.search + hash);
+  });
+  dialog.querySelector(".similar").onclick = () => {
+    dialog.close();
+    const isEvo = key === "evolift";
+    startBrief(isEvo ? 5 : 3, isEvo
+      ? "Хочу приложение в Telegram с личным кабинетом и статистикой, как в EVOLIFT. "
+      : "Нужен каталог с фильтрами и заявкой на расчёт, как в PLOTNIKOV. ");
+  };
+  const button = dialog.querySelector(".share");
+  let copyTimer;
+  button.onclick = async () => {
+    const url = new URL("#case-" + key, "https://egorfolio.pages.dev/").href;
+    try {
+      await navigator.clipboard.writeText(url);
+      const note = button.querySelector("span");
+      note.textContent = "Скопировано";
+      button.classList.add("copied");
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        note.textContent = "Ссылка на кейс";
+        button.classList.remove("copied");
+      }, 2400);
+    } catch {
+      window.prompt("Скопируйте ссылку на кейс", url);
+    }
+  };
+}
+window.addEventListener("hashchange", fromLocation);
+window.addEventListener("DOMContentLoaded", fromLocation);
+
+// Choose a starting point for the brief without asking visitors to know service names.
+const chooser = $("#match");
+outsideClose(chooser);
+const choices = [
+  ["Узнать о компании", "Сколько информации нужно показать?", [
+    ["Услуги, работы и контакты на одной странице", 0, "Соберу портфолио, список услуг и контакты. Ссылку удобно отправлять после знакомства.", "Нужна страница с услугами, примерами работ и контактами."],
+    ["Несколько направлений с отдельными страницами", 2, "У каждой услуги будет своя страница с примерами и формой заявки. Посетитель сможет сразу перейти в нужный раздел.", "Нужен сайт компании с отдельными страницами услуг, примерами работ и формой заявки."],
+  ]],
+  ["Записаться или оставить заявку", "Откуда будут приходить заявки?", [
+    ["Из рекламы или поиска", 1, "На одной странице покажу предложение, условия, примеры и форму записи. Заявки можно получать в Telegram.", "Нужен лендинг с описанием услуги, примерами и формой записи."],
+    ["Из переписки в Telegram", 4, "Бот уточнит услугу и удобное время, соберёт контакты и передаст заявку вам.", "Нужен Telegram-бот для записи на услуги и сбора контактов."],
+  ]],
+  ["Выбрать или купить товар", "Как клиент оформит заказ?", [
+    ["Оставит заявку на расчёт", 3, "Соберу каталог с фильтрами и карточками товаров. В заявке вы увидите, какую модель выбрал клиент.", "Нужен каталог с фильтрами, карточками и заявкой на расчёт."],
+    ["Соберёт корзину и оплатит", 3, "Покупатель сможет выбрать варианты товара, оформить доставку и перейти к оплате. Способ оплаты подберём под ваш бизнес.", "Нужен интернет-магазин с корзиной, оформлением заказа, доставкой и оплатой."],
+  ]],
+  ["Пользоваться сервисом в Telegram", "Что клиент будет делать чаще?", [
+    ["Отвечать на вопросы и получать напоминания", 4, "Для диалога подойдёт бот с кнопками, подсказками и напоминаниями по расписанию.", "Нужен Telegram-бот с кнопками и напоминаниями."],
+    ["Работать с личным кабинетом и статистикой", 5, "Внутри Telegram откроется приложение с экранами для профиля, истории и графиков. Посмотрите, как это выглядит в EVOLIFT.", "Нужно мини-приложение в Telegram с личным кабинетом, историей и графиками."],
+  ]],
+  ["Удобнее пользоваться текущим сайтом", "Что хотите улучшить в первую очередь?", [
+    ["Внешний вид и мобильную версию", 6, "Начну с проверки на телефоне. Разберу навигацию, размер текста и кнопок, затем предложу правки ключевых экранов.", "Хочу обновить дизайн и мобильную версию существующего сайта."],
+    ["Формы, заявки и интеграции", 6, "Проверю путь от клика до получения заявки. Определим, какие поля оставить и куда передавать обращения.", "Нужно доработать формы и передачу заявок с существующего сайта."],
+  ]],
+];
+const matchTitle = $("#matchTitle"), matchBody = $("#matchBody");
+const changeChoice = $(".match-back button");
+function step(group, result) {
+  const items = group ? group[2] : choices;
+  matchTitle.textContent = result ? type.options[result[1]].text : group ? group[1] : "Что нужно клиентам?";
+  matchBody.replaceChildren();
+  changeChoice.hidden = !group;
+  changeChoice.onclick = () => step(result ? group : null);
+  const addButton = (text, className, action) => {
+    const el = document.createElement("button");
+    el.type = "button";
+    el.textContent = text;
+    el.className = className;
+    el.onclick = action;
+    matchBody.append(el);
+  };
+  if (result) {
+    const copy = document.createElement("p");
+    copy.textContent = result[2];
+    matchBody.append(copy);
+    if (result[1] === 5 || result[1] === 3) {
+      const key = result[1] === 5 ? "evolift" : "plotnikov";
+      addButton(key === "evolift" ? "Попробовать EVOLIFT" : "Посмотреть PLOTNIKOV", "inline", () => {
+        chooser.close();
+        document.querySelector("#" + key + " [data-case]").click();
+      });
+    }
+    addButton("Перенести в заявку", "btn lime", () => {
+      chooser.close();
+      startBrief(result[1], result[3] + " ");
+    });
+  } else {
+    for (const item of items) {
+      addButton(item[0], "match-option", () => group ? step(group, item) : step(item));
+    }
+  }
+  chooser.scrollTop = 0;
+  if (chooser.open) matchTitle.focus({preventScroll: true});
+}
+for (const button of all("[data-match]")) {
+  button.hidden = false;
+  button.onclick = () => {
+    step();
+    chooser.showModal();
+    matchTitle.focus({preventScroll:true});
+  };
+}
+
 if (!motion.matches && "IntersectionObserver" in window) {
   const io = new IntersectionObserver((entries) =>
     entries.forEach((e) => {

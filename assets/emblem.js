@@ -4,6 +4,7 @@
   const canvas = panel.querySelector("canvas");
 
   const mode = panel.querySelector(".wire");
+  const layersButton = panel.querySelector(".explode");
   const reset = panel.querySelector(".reset");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const { sin, cos, hypot, PI } = Math;
@@ -55,6 +56,7 @@
   function geometry() {
     const faces = [],
       wire = [];
+    let layer = 0;
     function cap(loop, material) {
       const pts = loop.slice();
       while (pts.length > 2) {
@@ -80,7 +82,7 @@
           pts[index],
           pts[(index + 1) % pts.length],
         ])
-          faces.push(...v, material);
+          faces.push(...v, material, layer);
         pts.splice(index, 1);
       }
     }
@@ -88,11 +90,11 @@
       for (let i = 0; i < a.length; i++) {
         const j = (i + 1) % a.length;
         for (const v of [a[i], a[j], b[i], b[i], a[j], b[j]])
-          faces.push(...v, m);
+          faces.push(...v, m, layer);
       }
     }
     function trace(a, b) {
-      const segment = (v, w) => wire.push(...v, 4, ...w, 4);
+      const segment = (v, w) => wire.push(...v, 4, layer, ...w, 4, layer);
       a.forEach((v, i) => {
         const j = (i + 1) % a.length;
         segment(v, a[j]);
@@ -119,18 +121,22 @@
       cap(b[6], material);
       trace(f[0], b[0]);
     }
-    for (const part of parts) slab(...part);
+    parts.forEach((part, i) => {
+      layer = 2 - i;
+      slab(...part);
+    });
     return { faces, wire };
   }
   const vertex = `
     attribute vec3 point, normal;
-    attribute float material;
+    attribute float material, layer;
+    uniform float spread;
     uniform mat3 rotation;
     uniform vec2 projection;
     varying vec3 pos, norm, local;
     varying float mat;
     void main(){
-      pos=rotation*point;
+      pos=rotation*(point+vec3(0.,0.,layer*spread));
       norm=rotation*normal;
       local=point;
       mat=material;
@@ -215,10 +221,11 @@
     const aspect = canvas.width / canvas.height;
     let extent = 0;
     for (const [x, y] of outline)
-      for (const z of [-38, 37]) {
+      for (const z of [-38 - 2 * spread, 37 + 2 * spread]) {
+        const px = m[0] * x + m[3] * y + m[6] * z - 1;
         const py = m[1] * x + m[4] * y + m[7] * z + 1;
         const pz = m[2] * x + m[5] * y + m[8] * z;
-        extent = Math.max(extent, (aspect * Math.abs(py)) / (1 - pz / 870));
+        extent = Math.max(extent, Math.max(Math.abs(px), aspect * Math.abs(py)) / (1 - pz / 870));
       }
     const scale = 0.00476 / Math.max(1, (extent * 0.00476) / 0.926);
     return { m, scale, aspect };
@@ -227,7 +234,8 @@
   function software() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    const layers = parts.map(([front, back, inset, b, material]) => ({
+    const layers = parts.map(([front, back, inset, b, material], i) => ({
+      offset: 2 - i,
       front,
       back,
       material,
@@ -260,7 +268,9 @@
       const { m, scale } = camera(yaw, pitch, roll);
       const w = canvas.width,
         h = canvas.height;
+      let dz = 0;
       function project([x, y, z]) {
+        z += dz;
         const depth = m[2] * x + m[5] * y + m[8] * z;
         const s = (w * 0.5 * scale) / (1 - depth / 870);
         return [
@@ -301,9 +311,11 @@
       ]);
       const materials = [green, metal, dark, "#caff10"];
       // Draw the far plate first. Sort side walls within each plate to handle the two recesses in E.
-      const distance = (l) => Math.max(0, l.back - eye, eye - l.front);
+      const distance = (l) =>
+        Math.max(0, l.back + l.offset * spread - eye, eye - l.front - l.offset * spread);
       const order = layers.slice().sort((a, b) => distance(b) - distance(a));
-      for (const { loops, material, front, back } of order) {
+      for (const { loops, material, front, back, offset } of order) {
+        dz = offset * spread;
         const layers2d = loops.map((loop) => loop.map(project));
         if (lines) {
           ctx.strokeStyle = "rgba(194,255,0,0.73)";
@@ -347,8 +359,8 @@
         }
         faces.sort((a, b) => a.depth - b.depth);
         for (const face of faces) fill(face.v, face.c);
-        if (eye > front || eye < back)
-          fill(layers2d[eye > front ? 0 : 3], materials[material]);
+        if (eye > front + dz || eye < back + dz)
+          fill(layers2d[eye > front + dz ? 0 : 3], materials[material]);
       }
     }
     return paint;
@@ -388,12 +400,14 @@
       ["point", 3, 0],
       ["normal", 3, 12],
       ["material", 1, 24],
+      ["layer", 1, 28],
     ]) {
       const loc = gl.getAttribLocation(program, name);
       gl.enableVertexAttribArray(loc);
-      gl.vertexAttribPointer(loc, n, gl.FLOAT, false, 28, offset);
+      gl.vertexAttribPointer(loc, n, gl.FLOAT, false, 32, offset);
     }
     const model = gl.getUniformLocation(program, "rotation"),
+      distance = gl.getUniformLocation(program, "spread"),
       proj = gl.getUniformLocation(program, "projection");
     gl.blendFuncSeparate(
       gl.SRC_ALPHA,
@@ -404,17 +418,18 @@
     function draw(yaw, pitch, roll, lines) {
       const { m, scale, aspect } = camera(yaw, pitch, roll);
       gl.uniformMatrix3fv(model, false, m);
+      gl.uniform1f(distance, spread);
       gl.uniform2f(proj, scale, scale * aspect);
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       if (lines) {
         gl.disable(gl.DEPTH_TEST);
         gl.enable(gl.BLEND);
-        gl.drawArrays(gl.LINES, faces.length / 7, wire.length / 7);
+        gl.drawArrays(gl.LINES, faces.length / 8, wire.length / 8);
       } else {
         gl.disable(gl.BLEND);
         gl.enable(gl.DEPTH_TEST);
-        gl.drawArrays(gl.TRIANGLES, 0, faces.length / 7);
+        gl.drawArrays(gl.TRIANGLES, 0, faces.length / 8);
       }
     }
     return draw;
@@ -424,6 +439,8 @@
     Z = 0.035;
   let draw,
     lines = false,
+    spread = 0,
+    targetSpread = 0,
     yaw = Y,
     pitch = X,
     ty = Y,
@@ -459,16 +476,22 @@
       : 1 - Math.exp(-limit(time - last, 8, 50) / (drag ? 50 : 136));
     last = time;
     const dy = ty + sweep - yaw,
-      dx = tx + tilt - pitch;
+      dx = tx + tilt - pitch,
+      ds = targetSpread - spread;
+    spread += ds * blend;
     yaw += dy * blend;
     pitch += dx * blend;
     render();
-    if ((Math.abs(dy) + Math.abs(dx)) * (1 - blend) > 0.0005) wake();
+    if ((Math.abs(dy) + Math.abs(dx) + Math.abs(ds) / 42) * (1 - blend) > 0.0005) wake();
   }
   function wake() {
     if (!raf && visible && draw) raf = requestAnimationFrame(tick);
   }
   const home = () => {
+    targetSpread = 0;
+    lines = false;
+    layersButton.setAttribute("aria-pressed", "false");
+    mode.setAttribute("aria-pressed", "false");
     ty = Y;
     tx = X;
     tilt = sweep = 0;
@@ -481,7 +504,7 @@
       draw = null;
     }
     if (!draw) {
-      mode.hidden = reset.hidden = true;
+      layersButton.hidden = mode.hidden = reset.hidden = true;
       canvas.setAttribute("aria-hidden", "true");
       canvas.tabIndex = -1;
       const notice = document.createElement("span");
@@ -494,7 +517,7 @@
     panel.classList.add("ready");
     canvas.removeAttribute("aria-hidden");
     canvas.tabIndex = 0;
-    mode.hidden = reset.hidden = false;
+    layersButton.hidden = mode.hidden = reset.hidden = false;
   }
   function load() {
     if (draw) return;
@@ -506,7 +529,7 @@
       panel.classList.remove("ready");
       canvas.setAttribute("aria-hidden", "true");
       canvas.tabIndex = -1;
-      mode.hidden = reset.hidden = true;
+      layersButton.hidden = mode.hidden = reset.hidden = true;
     });
     canvas.addEventListener("webglcontextrestored", init);
     if ("ResizeObserver" in window)
@@ -587,6 +610,14 @@
       mode.setAttribute("aria-pressed", String(lines));
       wake();
     };
+    layersButton.onclick = () => {
+      targetSpread = targetSpread ? 0 : 43;
+      layersButton.setAttribute("aria-pressed", String(Boolean(targetSpread)));
+      sweep = tilt = 0;
+      ty = targetSpread ? -1.02 : Y;
+      tx = targetSpread ? -0.29 : X;
+      wake();
+    };
     reset.onclick = home;
   }
   if (
@@ -602,7 +633,7 @@
   } else {
     // Defer creating the GPU context until someone reaches for the model.
     panel.classList.add("primed");
-    mode.hidden = reset.hidden = false;
+    layersButton.hidden = mode.hidden = reset.hidden = false;
     canvas.removeAttribute("aria-hidden");
     canvas.tabIndex = 0;
     const events = [
