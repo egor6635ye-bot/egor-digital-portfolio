@@ -119,11 +119,7 @@
       cap(b[6], material);
       trace(f[0], b[0]);
     }
-    slab(37, 18, 0, 3.8, 0); // satin lime
-    slab(18, 12, 1.1, 1.4, 1); // polished metal
-    slab(12, -18, 2, 2.2, 2); // milled core
-    slab(-18, -23, 1.5, 1.1, 3); // light strip
-    slab(-23, -38, 0.5, 3, 1);
+    for (const part of parts) slab(...part);
     return { faces, wire };
   }
   const vertex = `
@@ -189,6 +185,174 @@
       }
       gl_FragColor=vec4(c,1.);
     }`;
+  const parts = [
+    [37, 18, 0, 3.8, 0], // satin lime
+    [18, 12, 1.1, 1.4, 1], // polished metal
+    [12, -18, 2, 2.2, 2], // milled core
+    [-18, -23, 1.5, 1.1, 3], // light strip
+    [-23, -38, 0.5, 3, 1],
+  ];
+  function camera(yaw, pitch, roll) {
+    const a = cos(yaw),
+      b = sin(yaw),
+      c = cos(pitch),
+      d = sin(pitch),
+      e = cos(roll),
+      f = sin(roll);
+    const m = [
+      a * e - b * d * f,
+      a * f + b * d * e,
+      -b * c,
+      -c * f,
+      c * e,
+      d,
+      b * e + a * d * f,
+      b * f - a * d * e,
+      a * c,
+    ];
+
+    // Fit the whole silhouette, including the bevel, at every rotation.
+    const aspect = canvas.width / canvas.height;
+    let extent = 0;
+    for (const [x, y] of outline)
+      for (const z of [-38, 37]) {
+        const py = m[1] * x + m[4] * y + m[7] * z + 1;
+        const pz = m[2] * x + m[5] * y + m[8] * z;
+        extent = Math.max(extent, (aspect * Math.abs(py)) / (1 - pz / 870));
+      }
+    const scale = 0.00476 / Math.max(1, (extent * 0.00476) / 0.926);
+    return { m, scale, aspect };
+  }
+  // Software projection keeps the same model, camera and user controls on browsers without WebGL.
+  function software() {
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const layers = parts.map(([front, back, inset, b, material]) => ({
+      front,
+      back,
+      material,
+      loops: [
+        [inset + b, front],
+        [inset, front - b],
+        [inset, back + b],
+        [inset + b, back],
+      ].map(([r, z]) => ring(r, z, 0).filter((_, i) => (i % 7) % 3 === 0)),
+    }));
+    function path(points) {
+      ctx.beginPath();
+      ctx.moveTo(points[0][0], points[0][1]);
+      for (let j = 1; j < points.length; j++)
+        ctx.lineTo(points[j][0], points[j][1]);
+      ctx.closePath();
+    }
+    function fill(points, color) {
+      path(points);
+      ctx.fillStyle = ctx.strokeStyle = color;
+      ctx.fill();
+      ctx.stroke();
+    }
+    function sheen(x0, y0, x1, y1, colors) {
+      const gr = ctx.createLinearGradient(x0, y0, x1, y1);
+      colors.forEach((v, i) => gr.addColorStop(i / (colors.length - 1), v));
+      return gr;
+    }
+    function paint(yaw, pitch, roll, lines) {
+      const { m, scale } = camera(yaw, pitch, roll);
+      const w = canvas.width,
+        h = canvas.height;
+      function project([x, y, z]) {
+        const depth = m[2] * x + m[5] * y + m[8] * z;
+        const s = (w * 0.5 * scale) / (1 - depth / 870);
+        return [
+          w * 0.5 + s * (m[0] * x + m[3] * y + m[6] * z - 1),
+          h * 0.5 - s * (m[1] * x + m[4] * y + m[7] * z + 1),
+          depth,
+        ];
+      }
+      ctx.clearRect(0, 0, w, h);
+      ctx.lineWidth = lines ? Math.max(1, w / 850) : 0.83;
+      ctx.lineJoin = "round";
+      const eye = m[8] * 870;
+      const axis = w * (0.5 + 0.32 * m[6]);
+      const green = sheen(axis - 0.47 * w, 0, axis + 0.42 * w, h, [
+        "#9ce800",
+        "#c2ff00",
+        "#dfff42",
+        "#c4ff04",
+        "#acfa00",
+      ]);
+      const metal = sheen(0, h * 0.25, w, h * 0.75, [
+        "#171a16",
+        "#ccd3c8",
+        "#5f685f",
+        "#151813",
+        "#fcfff0",
+        "#787f74",
+        "#363e36",
+        "#eef9ea",
+        "#252924",
+      ]);
+      const dark = sheen(0, h * 0.5, w, h * 0.82, [
+        "#151912",
+        "#454941",
+        "#151914",
+        "#373d32",
+        "#1c2419",
+      ]);
+      const materials = [green, metal, dark, "#caff10"];
+      // Draw the far plate first. Sort side walls within each plate to handle the two recesses in E.
+      const distance = (l) => Math.max(0, l.back - eye, eye - l.front);
+      const order = layers.slice().sort((a, b) => distance(b) - distance(a));
+      for (const { loops, material, front, back } of order) {
+        const layers2d = loops.map((loop) => loop.map(project));
+        if (lines) {
+          ctx.strokeStyle = "rgba(194,255,0,0.73)";
+          const a = layers2d[1],
+            b = layers2d[2];
+          path(a);
+          ctx.stroke();
+          path(b);
+          ctx.stroke();
+          ctx.beginPath();
+          for (let i = 1; i < a.length; i += 3) {
+            ctx.moveTo(a[i][0], a[i][1]);
+            ctx.lineTo(b[i][0], b[i][1]);
+          }
+          ctx.stroke();
+          continue;
+        }
+        const faces = [];
+        for (let band = 0; band < 3; band++) {
+          const a = layers2d[band],
+            b = layers2d[band + 1];
+          for (let i = 0; i < a.length; i++) {
+            const j = (i + 1) % a.length;
+            const v = [a[i], a[j], b[j], b[i]];
+            if (cross(v[0], v[1], v[2]) > 0) continue;
+            const depth = v.reduce((acc, p) => acc + p[2], 0);
+            const c =
+              material === 0
+                ? band === 1
+                  ? i % 9 < 3
+                    ? "#aace05"
+                    : "#799806"
+                  : a[j][0] - a[i][0] > 0
+                    ? "#f4ffaa"
+                    : "#d2f759"
+                : material === 1 && band !== 1
+                  ? "#a4aa9d"
+                  : materials[material];
+            faces.push({ depth, v, c });
+          }
+        }
+        faces.sort((a, b) => a.depth - b.depth);
+        for (const face of faces) fill(face.v, face.c);
+        if (eye > front || eye < back)
+          fill(layers2d[eye > front ? 0 : 3], materials[material]);
+      }
+    }
+    return paint;
+  }
   function renderer() {
     const gl = canvas.getContext("webgl", {
       alpha: true,
@@ -238,34 +402,8 @@
       gl.ONE_MINUS_SRC_ALPHA,
     );
     function draw(yaw, pitch, roll, lines) {
-      const a = cos(yaw),
-        b = sin(yaw),
-        c = cos(pitch),
-        d = sin(pitch),
-        e = cos(roll),
-        f = sin(roll);
-      const m = [
-        a * e - b * d * f,
-        a * f + b * d * e,
-        -b * c,
-        -c * f,
-        c * e,
-        d,
-        b * e + a * d * f,
-        b * f - a * d * e,
-        a * c,
-      ];
+      const { m, scale, aspect } = camera(yaw, pitch, roll);
       gl.uniformMatrix3fv(model, false, m);
-      // Fit the whole silhouette, including the bevel, at every rotation.
-      const aspect = canvas.width / canvas.height;
-      let extent = 0;
-      for (const [x, y] of outline)
-        for (const z of [-38, 37]) {
-          const py = m[1] * x + m[4] * y + m[7] * z + 1;
-          const pz = m[2] * x + m[5] * y + m[8] * z;
-          extent = Math.max(extent, (aspect * Math.abs(py)) / (1 - pz / 870));
-        }
-      const scale = 0.00476 / Math.max(1, (extent * 0.00476) / 0.926);
       gl.uniform2f(proj, scale, scale * aspect);
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
@@ -338,7 +476,7 @@
   };
   function init() {
     try {
-      draw = renderer();
+      draw = renderer() || software();
     } catch {
       draw = null;
     }
@@ -348,7 +486,7 @@
       canvas.tabIndex = -1;
       const notice = document.createElement("span");
       notice.role = "status";
-      notice.textContent = "Статичный вид · WebGL недоступен";
+      notice.textContent = "Статичный вид";
       panel.querySelector(".model-bar").append(notice);
       return;
     }
@@ -461,7 +599,7 @@
       e.currentTarget.hidden = true;
       load();
     };
-  } else if ("WebGLRenderingContext" in window) {
+  } else {
     // Defer creating the GPU context until someone reaches for the model.
     panel.classList.add("primed");
     mode.hidden = reset.hidden = false;
