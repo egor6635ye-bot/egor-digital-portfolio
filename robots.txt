@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://egorfolio.pages.dev/sitemap.xml

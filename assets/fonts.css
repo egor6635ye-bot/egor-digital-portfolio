@@ -1,0 +1,42 @@
+@font-face {
+  font-family: Manrope;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(manrope-latin-wght-normal.woff2) format("woff2");
+  unicode-range: U+0000-03FF, U+2000-206F, U+20BD, U+2116;
+}
+@font-face {
+  font-family: Manrope;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(manrope-cyrillic-wght-normal.woff2) format("woff2");
+  unicode-range: U+0400-045F, U+0490-0491;
+}
+@font-face {
+  font-family: Inter;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(inter-latin-wght-normal.woff2) format("woff2");
+  unicode-range: U+0000-03FF, U+2000-206F, U+20BD, U+2116;
+}
+@font-face {
+  font-family: Inter;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(inter-cyrillic-wght-normal.woff2) format("woff2");
+  unicode-range: U+0400-045F, U+0490-0491;
+}
+@font-face {
+  font-family: Plex;
+  font-display: swap;
+  font-weight: 400;
+  src: url(ibm-plex-mono-latin-400-normal.woff2) format("woff2");
+  unicode-range: U+0000-03FF, U+2000-206F, U+20BD, U+2116;
+}
+@font-face {
+  font-family: Plex;
+  font-display: swap;
+  font-weight: 400;
+  src: url(ibm-plex-mono-cyrillic-400-normal.woff2) format("woff2");
+  unicode-range: U+0400-045F, U+0490-0491;
+}
