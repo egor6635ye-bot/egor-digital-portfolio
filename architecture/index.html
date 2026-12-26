@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f3eb">
+<title>Архитектура ГДК в 3D · Бийск</title>
+<meta name="description" content="Семь ракурсов дворца и площади. Колоннада, портик, боковые крылья, фасад со стороны парка и вид сверху.">
+<meta property="og:url" content="https://gdk.egorfolio.pages.dev/architecture/">
+<link rel="canonical" href="https://gdk.egorfolio.pages.dev/architecture/">
+<meta property="og:title" content="Архитектура ГДК в 3D · Бийск">
+<meta property="og:description" content="Семь ракурсов дворца и площади. Колоннада, портик, боковые крылья, фасад со стороны парка и вид сверху.">
+<meta property="og:image" content="https://gdk.egorfolio.pages.dev/photos/pic375.jpg">
+<link rel="icon" href="/emblem.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/prata-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/palace.webp" as="image">
+<link rel="stylesheet" href="/museum.css"><link rel="stylesheet" href="/exhibit.css">
+</head><body id="top" class="loading" data-view="architecture">
+<div class="paper" aria-hidden="true"></div>
+<svg id="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="0" height="0"><defs>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.2 2.2m11.2 11.2 2.2 2.2m0-15.6-2.2 2.2M6.4 17.6l-2.2 2.2"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 14.2a9.3 9.3 0 0 1-11.2-11A9.2 9.2 0 1 0 20.9 14.2Z"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="M19.7 9.7c0 5.5-7.7 12.3-7.7 12.3S4.3 15.2 4.3 9.7a7.7 7.7 0 1 1 15.4 0Z"/><circle cx="12" cy="9.7" r="2.85"/></symbol>
+<symbol id="cube" viewBox="0 0 24 24"><path d="m12 1.8 9.3 5.1v10.2L12 22.2l-9.3-5.1V6.9L12 1.8ZM2.9 7l9.1 5 9.1-5M12 12v10"/><path d="m12 2.4 0 9.3-9 5.1m9-5.1 8.9 5.1" opacity=".55" stroke-dasharray="1 3"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 5.5Q7.8 3 2 4v15q5.8-1 10 1.5 4.2-2.5 10-1.5V4Q16.2 3 12 5.5v15"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7.5 3v4m9-4v4M3 10h18M7 14h2m2 0h2m2 0h2m-10 3h2m2 0h2"/></symbol>
+<symbol id="more" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="less" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="restore" viewBox="0 0 24 24"><path d="M4.3 9a8.3 8.3 0 1 1 .4 7m-.4-7V3.5M4.3 9h5.5"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+<symbol id="contract" viewBox="0 0 24 24"><path d="M9 4v5H4m11-5v5h5M9 20v-5H4m11 5v-5h5"/></symbol>
+<symbol id="orbitIcon" viewBox="0 0 38 25"><path d="M12.5 18C6.5 17 2 14.6 2 11.7 2 7.9 9.6 5 19 5s17 2.9 17 6.7c0 3.4-6.3 6.1-14.4 6.6M26 14.7l-4.9 3.6 4.9 3.3"/><path d="M17 8V5a2 2 0 1 1 4 0v3"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14" stroke-width="3"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M2 7h20M2 16h20"/></symbol>
+<symbol id="previous" viewBox="0 0 24 24"><path d="m15.5 5-7 7 7 7"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="m8.5 5 7 7-7 7"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 16.4v-5.6m0-3.2v.1"/></symbol>
+<symbol id="go" viewBox="0 0 32 22"><path d="M1 11h29m-9-9 9 9-9 9"/></symbol>
+<symbol id="outlink" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11"/></symbol>
+<symbol id="sphere" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><ellipse cx="16" cy="16" rx="6" ry="13"/><path d="M3 16h26M5 9q11 6 22 0M5 23q11-6 22 0"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></symbol></defs></svg>
+<div id="prelude" aria-label="Загрузка модели">
+ <div class="loader-inner"><svg id="sketch" aria-hidden="true" viewBox="0 0 900 345"></svg>
+ <div class="progress-label"><span>БИЙСК &nbsp; / &nbsp; ГДК</span><output id="percent">0%</output></div><div class="track"><div></div></div></div>
+</div>
+
+<header>
+ <a href="/" aria-label="ГДК Бийск · Главная" class="brand"><img src="/emblem.svg" alt="" width="62" height="46"><span>ГДК<small>БИЙСК</small></span></a>
+ <nav id="nav" aria-label="Разделы выставки"><a href="/">Главная</a><a href="/architecture/" aria-current="page">Архитектура</a><a href="/inside/">Интерьеры</a><a href="/history/">История</a><a href="/studios/">Коллективы</a><a href="/gallery/">Галерея</a><a href="/contacts/">Контакты</a><div class="nav-extra"><a href="https://www.gdkbiysk.ru/category/novosti/afisha/" target="_blank" rel="noopener">Афиша ГДК <svg aria-hidden="true"><use href="#outlink"/></svg></a><a href="tel:+73854448344">+7 (3854) 44-83-44</a></div></nav>
+ <div class="prefs">
+  <button id="sound" aria-label="Звук фонтана и парка" aria-pressed="false"><span class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>Звук выкл.</span></button>
+  <div class="mode" role="group" aria-label="Освещение">
+   <button id="day" title="Дневное освещение" aria-label="День" aria-pressed="true"><svg><use href="#sun"/></svg></button>
+   <button id="night" title="Вечернее освещение" aria-label="Вечер" aria-pressed="false"><svg><use href="#moon"/></svg></button>
+  </div>
+  <button id="navtoggle" aria-expanded="false" aria-label="Меню" aria-controls="nav"><svg><use href="#menu"/></svg></button>
+ </div>
+</header>
+<main><section id="exhibit" aria-label="Виртуальная модель дворца">
+  <div class="guides" aria-hidden="true">
+   <svg viewBox="0 0 1000 750" preserveAspectRatio="xMidYMid meet">
+    <g fill="none" stroke="currentColor">
+     <path d="M46 187H1010M96 552H1030M188 89V625M831 34V701" stroke-width=".66"/>
+     <path d="M99 482H980M469 38V687M23 622H854M891 145V631" stroke-width=".75" stroke-dasharray="4 7"/>
+     <path d="M150 547A380 380 0 0 1 891 293M843 544A382 382 0 0 1 247 642" stroke-width=".85"/>
+     <path d="M107 411A419 419 0 0 1 917 260" stroke-dasharray="3 7" stroke-width=".8"/>
+     <g stroke-width="1.45"><path d="M181 187h14m-7-7v14M824 187h14m-7-7v14M824 552h14m-7-7v14M181 552h14m-7-7v14M462 187h14m-7-7v14"/></g>
+    </g>
+   </svg>
+  </div>
+  <div id="viewport" role="application" aria-label="3D-модель ГДК. Перетаскивайте, чтобы вращать. Для масштаба используйте колесо мыши или жест двумя пальцами. Доступны клавиши со стрелками, плюс, минус и Home." tabindex="0">
+   <div id="still"><img alt="Бийский ГДК. Объёмная реконструкция главного фасада и площади с фонтаном" src="/palace.webp" decoding="async" draggable="false"></div>
+   <canvas id="model" aria-hidden="true"></canvas>
+  </div>
+  <div class="pins" id="pins"></div>
+  <h1 class="sr">Архитектура дворца</h1>
+  <div id="tour" hidden>
+   <div id="angles" role="group" aria-label="Ракурсы модели"></div>
+   <article id="detail" hidden><button class="dismiss" aria-label="Закрыть описание"><svg><use href="#close"/></svg></button><span class="eyebrow">Архитектура</span><h2></h2><p></p><a class="goIn" href="/inside/" hidden>Войти во дворец →</a><button class="textlink"><span>Смотреть фото</span></button></article>
+  </div>
+  <button id="compass" aria-label="Вернуться к главному фасаду" title="Главный фасад">
+   <svg viewBox="0 0 104 104" aria-hidden="true" id="rose">
+    <circle cx="52" cy="52" r="37" fill="none" stroke="currentColor" stroke-width=".6" opacity=".66"/>
+    <g id="ticks"></g>
+    <g id="needle"><path d="M52 24 57.4 52 52 80 46.6 52Z" fill="var(--base)" stroke="currentColor" stroke-width=".9"/><path d="M52 24 57.4 52 46.6 52Z" fill="var(--wine)"/><path d="M52 52 57.4 52 52 80Z" fill="currentColor" opacity=".6"/><text x="52" y="11" text-anchor="middle" fill="currentColor">С</text></g>
+   </svg>
+  </button>
+  <footer>
+   <div class="meta">
+    <a href="https://www.openstreetmap.org/way/44676724" target="_blank" rel="noopener" title="Горно-Алтайская, 56 на карте"><svg><use href="#map"/></svg>52°30′48″ N &nbsp;85°08′42″ E</a>
+    <span class="vr"></span>
+    <a href="/history/#1964" title="Торжественное открытие"><svg><use href="#cal"/></svg><span>Открытие <b>1964</b></span></a>
+   </div>
+   <button class="hint" id="rotate" title="Управление автовращением" aria-label="Автоматическое вращение" aria-pressed="true"><svg><use href="#orbitIcon"/></svg><span>Вращайте модель</span></button>
+   <div class="tools" role="group" aria-label="Управление моделью">
+    <button class="circle" id="out" title="Отдалить" aria-label="Отдалить"><svg><use href="#less"/></svg></button>
+    <button class="circle" id="in" title="Приблизить" aria-label="Приблизить"><svg><use href="#more"/></svg></button>
+    <span class="vr"></span>
+    <button class="circle" id="reset" title="Исходный ракурс" aria-label="Исходный ракурс"><svg><use href="#restore"/></svg></button>
+    <button class="circle" id="full" title="На весь экран" aria-label="На весь экран"><svg><use href="#expand"/></svg></button>
+   </div>
+  </footer>
+ </section>
+ </main>
+<dialog id="lightbox"><button class="circle dismiss" aria-label="Закрыть"><svg><use href="#close"/></svg></button><img alt=""><button class="circle gprev" aria-label="Предыдущий снимок"><svg><use href="#previous"/></svg></button><button class="circle gnext" aria-label="Следующий снимок"><svg><use href="#next"/></svg></button><div class="caption"></div></dialog>
+<dialog id="sources"><button class="circle dismiss" aria-label="Закрыть"><svg><use href="#close"/></svg></button>
+ <h2>Об экспозиции</h2><p>Бийск, ул. Горно-Алтайская, 56. Здание и площадь смоделированы по фотографиям разных лет, карте и спутниковому снимку. За основу взята светлая охристая окраска с белым декором.</p>
+ <p>У реконструкции нет обмерных чертежей. Высоты, детали кровли, боковых и паркового фасадов, лепнина и посадки показаны приблизительно. Панорама фойе создана в Blender по снимку Сергея Кулыгина. Положение окон и дверей, размеры зала и невидимые на снимке участки воссозданы условно.</p>
+ <h3>Материалы</h3><div id="source-list"><a href="https://www.gdkbiysk.ru/istorija-dvorca/" target="_blank" rel="noopener">Городской дворец культуры Бийска. История дворца</a><a href="https://www.vtourisme.com/altaj/infrastruktura/altajskij-kraj/bijsk/1702-dvorets-kultury-khimkombinata" target="_blank" rel="noopener">Е. Гаврилов. Дворец культуры Бийского химического комбината</a><a href="https://biwork.ru/news/poselok-himikov-strojka-odin-iz-samyh-bolsih-rajonov-goroda" target="_blank" rel="noopener">«Бийский рабочий». Посёлок химиков и строительство дворца</a><a href="https://www.bti.secna.ru/img_bti/put/putevoditel_Biysk.pdf#page=73" target="_blank" rel="noopener">И. Рязанова. Путеводитель по Бийску, с. 144–145</a><a href="https://barnaulheritage.ru/bu/1053-gorodskoy-dvorets-kultury" target="_blank" rel="noopener">Barnaulheritage.ru. Городской дворец культуры</a><a href="https://biwork.ru/kultura/62352-let-arkoj-istorii-gorodskoj-dvorec-kultury-otprazdnoval-svoj-ubilej" target="_blank" rel="noopener">«Бийский рабочий». 60 лет яркой истории</a><a href="https://www.culture.ru/institutes/82231/biiskii-gorodskoi-dvorec-kultury" target="_blank" rel="noopener">Культура.РФ. Бийский городской дворец культуры</a><a href="https://www.openstreetmap.org/way/44676724" target="_blank" rel="noopener">Контур здания и площадь © участники OpenStreetMap, ODbL</a><a href="https://www.arcgis.com/home/webmap/viewer.html?center=85.14505,52.51322&level=19&basemapUrl=https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer" target="_blank" rel="noopener">Спутниковые снимки Esri World Imagery</a><a href="https://biwork.ru/blagoustrojstvo/49060-lavocki-v-puti-obustrojstvo-plosadok-za-gdk-perenesli-na-sleduusij-god" target="_blank" rel="noopener">Парковый фасад. «Бийский рабочий»</a><a href="https://www.gdkbiysk.ru/kontakty/" target="_blank" rel="noopener">ГДК. Контакты и проезд</a><a href="https://www.gdkbiysk.ru/tvorcheskie-kollektivy/" target="_blank" rel="noopener">ГДК. Творческие коллективы</a><a href="https://www.gdkbiysk.ru/dvorec-segodnja/" target="_blank" rel="noopener">ГДК. Дворец сегодня</a><a href="https://www.gdkbiysk.ru/dsi-stranicy-istorii/" target="_blank" rel="noopener">ГДК. Детская студия искусств. Страницы истории</a><a href="https://www.gdkbiysk.ru/lr-2/" target="_blank" rel="noopener">ГДК. Театр «Огонёк»</a><a href="https://www.gdkbiysk.ru/lr-6/" target="_blank" rel="noopener">ГДК. Кукольный театр «Добрята»</a><a href="https://www.gdkbiysk.ru/qq-6/" target="_blank" rel="noopener">ГДК. Ансамбль «Озорники»</a><a href="https://www.gdkbiysk.ru/qq-10/" target="_blank" rel="noopener">ГДК. Вокальный ансамбль «Семья»</a><a href="https://www.gdkbiysk.ru/6473-2/" target="_blank" rel="noopener">ГДК. Ансамбль «Адажио»</a><a href="https://www.gdkbiysk.ru/lr-3/" target="_blank" rel="noopener">ГДК. Бальный клуб «Геликон»</a><a href="https://www.gdkbiysk.ru/wp-content/uploads/2013/03/cennoct.doc" target="_blank" rel="noopener">Т. М. Степанская. Об историко-архитектурной ценности дворца (DOC)</a></div>
+ <h3>Управление</h3><p>Вращайте здание мышью, пальцем или клавишами со стрелками. В разделе «Архитектура» колесо мыши и жест двумя пальцами меняют масштаб. Сдвинуть вид можно двумя пальцами или правой кнопкой мыши. Клавиша Home вернёт исходный ракурс.</p>
+</dialog>
+<script src="/sketch.js"></script><script type="module" src="/museum.js"></script>
+</body></html>
