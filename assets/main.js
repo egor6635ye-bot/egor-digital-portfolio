@@ -209,12 +209,12 @@ function gallery(dialog) {
     for (const button of buttons)
       button.setAttribute("aria-pressed", String(button === btn));
     pic.src = "assets/" + btn.dataset.shot + ".webp";
-    pic.alt = name + " — " + btn.textContent;
+    pic.alt = name + " — " + (btn.dataset.caption || btn.textContent);
     stage.setAttribute(
       "aria-label",
-      "Развернуть экран «" + btn.textContent + "» проекта " + name,
+      "Увеличить изображение «" + btn.textContent + "» проекта " + name,
     );
-    pic.classList.toggle("portrait", !btn.dataset.shot.startsWith("desk"));
+    pic.classList.toggle("portrait", btn.dataset.shot === "mobile");
     if (!motion.matches && pic.animate)
       pic.animate(
         [
@@ -269,8 +269,19 @@ function startBrief(kind, description) {
 }
 
 // Keep direct case links independent of the anchors used to jump between cards.
-const projects = { evolift: $("#evo"), plotnikov: $("#plot") };
-const plotGallery = gallery(projects.plotnikov);
+const projects = {
+  biysk3d: $("#caseBiysk"),
+  gdk: $("#caseGdk"),
+  evolift: $("#evo"),
+  plotnikov: $("#plot"),
+};
+const briefs = {
+  biysk3d: [7, "Хочу интерактивную карту с 3D-моделями и маршрутами, как в «БИЙСК 3D». "],
+  gdk: [7, "Хочу сайт с 3D-моделью здания и панорамой, как у Бийского ГДК. "],
+  evolift: [5, "Хочу приложение в Telegram с личным кабинетом и статистикой, как в EVOLIFT. "],
+  plotnikov: [3, "Нужен каталог с фильтрами и заявкой на расчёт, как в PLOTNIKOV. "],
+};
+const galleries = new Map();
 function caseRoute() {
   const name = location.hash.slice("#case-".length);
   return location.hash.startsWith("#case-") && Object.hasOwn(projects, name)
@@ -279,7 +290,7 @@ function caseRoute() {
 function showCase(key) {
   const dialog = projects[key];
   if (dialog.open) return;
-  if (key === "plotnikov") plotGallery(0);
+  galleries.get(key)?.(0);
   dialog.showModal();
   dialog.scrollTop = 0;
   dialog.querySelector(".close").focus({preventScroll:true});
@@ -307,12 +318,14 @@ function outsideClose(dialog) {
 }
 for (const trigger of all("[data-case]")) {
   trigger.onclick = () => {
-    const key = trigger.dataset.case === "evo" ? "evolift" : "plotnikov";
+    const key = trigger.dataset.case;
+    if (!Object.hasOwn(projects, key)) return;
     history.pushState({caseReturn: location.hash}, "", "#case-" + key);
     showCase(key);
   };
 }
 for (const [key, dialog] of Object.entries(projects)) {
+  if (dialog.querySelector(".stage")) galleries.set(key, gallery(dialog));
   outsideClose(dialog);
   dialog.addEventListener("close", () => {
     if (caseRoute() !== key) return;
@@ -321,10 +334,7 @@ for (const [key, dialog] of Object.entries(projects)) {
   });
   dialog.querySelector(".similar").onclick = () => {
     dialog.close();
-    const isEvo = key === "evolift";
-    startBrief(isEvo ? 5 : 3, isEvo
-      ? "Хочу приложение в Telegram с личным кабинетом и статистикой, как в EVOLIFT. "
-      : "Нужен каталог с фильтрами и заявкой на расчёт, как в PLOTNIKOV. ");
+    startBrief(...briefs[key]);
   };
   const button = dialog.querySelector(".share");
   let copyTimer;

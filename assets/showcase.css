@@ -417,3 +417,64 @@ dialog .close:hover { border-color:var(--green); }
   .demo-phone { width:min(94%,max(260px,calc((94dvh - 130px) / 2.02))); }
   .ev-notes { min-height:128px; }
 }
+
+/* Architectural projects */
+.project-head { flex-wrap:wrap; row-gap:6px; }
+.project-links { display:flex; flex-wrap:wrap; gap:0 clamp(16px,1.8vw,28px); }
+.landmark {
+  --accent:#f9d79c;
+  background:#161e21;
+  min-height:clamp(355px,31vw,495px);
+}
+.landmark h3 em,.landmark .label { color:var(--accent); }
+.landmark p { color:#e0e2e0; }
+.landmark .btn { background:var(--accent); border-color:transparent; color:#141818; }
+.landmark .btn:hover { background:#fff; }
+.landmark .cover img {
+  width:100%; height:100%; inset:0; border-radius:0; box-shadow:none; object-fit:cover;
+  pointer-events:none; user-select:none;
+}
+.landmark .jump { color:white; background:#0a121b88; opacity:1; }
+#biysk3d .cover img {
+  width:127%; left:-27%; object-position:70% 50%;
+  mask-image:linear-gradient(to right,transparent 1%,#000 38%);
+}
+#biysk3d .cover { overflow:visible; }
+#biysk3d .project-copy { text-shadow:0 1px 5px #10121488; }
+#gdk {
+  --accent:#ffcf94;
+  background:radial-gradient(ellipse 52% 85% at 75% 55%,#5a4f55 0%,#282a3e 48%,transparent 100%),#131523;
+}
+#gdk .label { color:#e6c6a9; }
+#gdk .cover img { object-fit:contain; mask-image:linear-gradient(to right,transparent,#000 7% 94%,transparent); }
+.landmark-case .stage { height:auto; aspect-ratio:16/9; padding:0; overflow:hidden; background:#161e21; }
+#caseGdk .stage { aspect-ratio:16/11; background:radial-gradient(ellipse at center,#504853,#151725); }
+#caseGdk .stage:has(img[src$="palace.webp"]) { background:radial-gradient(ellipse at 50% 35%,#fff5da,#cfbfa8); }
+#caseGdk .stage:has(img[src$="foyer.webp"]) { background:#171618; }
+.landmark-case .stage img { width:100%; height:100%; object-fit:contain; box-shadow:none; }
+@media(min-width:761px) and (max-width:1120px) {
+  #biysk3d .cover img { mask-image:linear-gradient(to right,transparent 11%,#000 42%); }
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  #biysk3d .cover:hover img { transform:scale(1.025); }
+  #gdk .cover:hover img { transform:scale(1.035) translateY(-1.5%); }
+}
+@media(max-width:760px) {
+  .project-head { margin-bottom:16px; }
+  .project-links { width:100%; justify-content:space-between; gap:0 8px; max-width:415px; }
+  .project-links a { font-size:clamp(.72rem,3.38vw,.82rem); }
+  .landmark .project-actions { display:flex; gap:4px 16px; }
+  .landmark .project-copy { padding-bottom:6px; }
+  .landmark .cover { mask-image:none; }
+  #biysk3d .cover { overflow:hidden; height:min(57vw,375px); mask-image:linear-gradient(transparent,#000 22%); }
+  #biysk3d .cover img { width:100%; left:0; mask-image:none; }
+  .landmark .jump { top:auto; bottom:10px; right:10px; }
+  #gdk { background:radial-gradient(ellipse 80% 47% at 50% 78%,#5a4f55 0%,#282a3e 48%,transparent 100%),#131523; }
+  #gdk .cover { height:min(61vw,375px); }
+  #gdk h3 { font-size:clamp(2rem,9.5vw,3.5rem); }
+}
+@media(max-width:374px) {
+  .landmark .project-actions { display:grid; }
+  .landmark .project-actions .text-btn { justify-content:center; }
+  .landmark .label { font-size:.69rem; }
+}
