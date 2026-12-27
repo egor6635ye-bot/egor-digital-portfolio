@@ -1,0 +1,252 @@
+[
+ {
+  "id": "bridge",
+  "file": "bridge.webp",
+  "title": "Коммунальный мост через Бию, 2025",
+  "author": "IvanASCII",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D0%BC%D0%BC%D1%83%D0%BD%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D0%BC%D0%BE%D1%81%D1%82_%D0%91%D0%B8%D0%B9%D1%81%D0%BA.jpg",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "historic": false
+ },
+ {
+  "id": "gdk",
+  "file": "gdk.webp",
+  "title": "Городской дворец культуры, 2012",
+  "author": "Alava",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B8%D0%B9%D1%81%D0%BA_%D0%93%D0%94%D0%9A.jpg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "historic": false
+ },
+ {
+  "id": "lost",
+  "file": "lost.webp",
+  "title": "Троицкий собор, до 1917 года",
+  "author": "Автор неизвестен",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%A2%D1%80%D0%BE%D0%B8%D1%86%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_%28%D0%91%D0%B8%D0%B9%D1%81%D0%BA%29.jpg",
+  "license": "Общественное достояние",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "historic": true
+ },
+ {
+  "id": "theatre",
+  "file": "theatre.webp",
+  "title": "Драматический театр, бывший Народный дом, 2021",
+  "author": "Ludvig14",
+  "source": "https://commons.wikimedia.org/wiki/File:Biysk_Sovetskaya25_013_0144.jpg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "historic": false
+ },
+ {
+  "id": "museum",
+  "file": "museum.webp",
+  "title": "Усадьба Ассанова, 2021",
+  "author": "Ludvig14",
+  "source": "https://commons.wikimedia.org/wiki/File:Biysk_Lenina134_013_0782.jpg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "historic": false
+ },
+ {
+  "id": "house",
+  "file": "house.webp",
+  "title": "Дом купца Васенева на Большой улице, 1917",
+  "author": "Автор неизвестен",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B8%D0%B9%D1%81%D0%BA._%D0%91%D0%BE%D0%BB%D1%8C%D1%88%D0%B0%D1%8F_%D1%83%D0%BB%D0%B8%D1%86%D0%B0._%D0%94%D0%BE%D0%BC_%D0%BA%D1%83%D0%BF%D1%86%D0%B0_%D0%92%D0%B0%D1%81%D0%B5%D0%BD%D0%B5%D0%B2%D0%B0.jpg",
+  "license": "Общественное достояние",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "historic": true
+ },
+ {
+  "id": "road",
+  "file": "road.webp",
+  "title": "Музей Чуйского тракта, дом Варвинских, 2021",
+  "author": "Ludvig14",
+  "source": "https://commons.wikimedia.org/wiki/File:Biysk_Sovetskaya42_013_0162.jpg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "historic": false
+ },
+ {
+  "id": "cathedral",
+  "file": "cathedral.webp",
+  "title": "Успенский собор, 2012",
+  "author": "Alava",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B8%D0%B9%D1%81%D0%BA_%D0%A3%D1%81%D0%BF%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80.jpg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "historic": false
+ },
+ {
+  "id": "cathedral",
+  "file": "cathedral2.webp",
+  "title": "Успенский собор, 1905–1917",
+  "author": "Бруно Беллинг",
+  "source": "https://commons.wikimedia.org/wiki/File:Cathedral_of_the_Dormition_of_the_Theotokos_in_Biysk%2C_vintage_photo.jpg",
+  "license": "Общественное достояние",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "historic": true
+ },
+ {
+  "id": "station",
+  "file": "station.webp",
+  "title": "Вокзал Бийска, 2010",
+  "author": "Знаменщиков Антон",
+  "source": "https://commons.wikimedia.org/wiki/File:Biysk-Railroad-Station.jpg",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "historic": false
+ },
+ {
+  "id": "old",
+  "file": "old.webp",
+  "title": "Базарная площадь, 1904–1909",
+  "author": "Автор неизвестен",
+  "source": "https://commons.wikimedia.org/wiki/File:Old_biysk.jpg",
+  "license": "Общественное достояние",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "historic": true
+ },
+ {
+  "id": "river",
+  "file": "river.webp",
+  "title": "Исторический центр с левого берега Бии, 2012",
+  "author": "Alava",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B8%D0%B9%D1%81%D0%BA_%D0%92%D0%B8%D0%B4_%D0%BD%D0%B0_%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9_%D1%86%D0%B5%D0%BD%D1%82%D1%80_%D1%81_%D0%BB%D0%B5%D0%B2%D0%BE%D0%B3%D0%BE_%D0%B1%D0%B5%D1%80%D0%B5%D0%B3%D0%B0_%D0%91%D0%B8%D0%B8.jpg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "historic": false
+ },
+ {
+  "id": "river",
+  "file": "river3.webp",
+  "title": "Река Бия",
+  "author": "Игоревич",
+  "source": "https://commons.wikimedia.org/wiki/File:Biya_river.jpg",
+  "license": "Общественное достояние",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "historic": false
+ },
+ {
+  "id": "city",
+  "file": "city.webp",
+  "title": "Тюльпаны у здания администрации, 2013",
+  "author": "Igor Savin / Игорь Савин",
+  "source": "https://commons.wikimedia.org/wiki/File:Tulips_near_Biysk_local_authority_building.jpg",
+  "license": "Общественное достояние",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "historic": false
+ },
+ {
+  "id": "square",
+  "file": "square.webp",
+  "title": "Площадь 9 Января перед дворцом культуры зимой",
+  "author": "Игоревич (Русская Википедия)",
+  "source": "https://commons.wikimedia.org/wiki/File:Biysk-gdk.jpg",
+  "license": "Общественное достояние",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "historic": false
+ },
+ {
+  "id": "bti",
+  "file": "bti.webp",
+  "title": "Главный корпус БТИ",
+  "author": "Игоревич (Русская Википедия)",
+  "source": "https://commons.wikimedia.org/wiki/File:Biysk-bti.jpg",
+  "license": "Общественное достояние",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "historic": false
+ },
+ {
+  "id": "university",
+  "file": "university.webp",
+  "title": "Бийский филиал имени В. М. Шукшина, 2026",
+  "author": "Владлен Манилов",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D1%84%D0%B8%D0%BB%D0%B8%D0%B0%D0%BB_%D0%B8%D0%BC._%D0%92._%D0%9C._%D0%A8%D1%83%D0%BA%D1%88%D0%B8%D0%BD%D0%B0_%D0%90%D0%BB%D1%82%D0%93%D0%9F%D0%A3.jpg",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "historic": false
+ },
+ {
+  "id": "peter",
+  "file": "peter.webp",
+  "title": "Памятник Петру I, 2012",
+  "author": "Alava",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B8%D0%B9%D1%81%D0%BA_%D0%BF%D0%B0%D0%BC%D1%8F%D1%82%D0%BD%D0%B8%D0%BA_%D0%9F%D0%B5%D1%82%D1%80%D1%83_I.jpg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "historic": false
+ },
+ {
+  "id": "old",
+  "file": "old3.webp",
+  "title": "Архиерейский дом, 1917",
+  "author": "Автор неизвестен",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%91%D0%B8%D0%B9%D1%81%D0%BA._%D0%90%D1%80%D1%85%D0%B8%D0%B5%D1%80%D0%B5%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_%D0%B4%D0%BE%D0%BC.jpg",
+  "license": "Общественное достояние",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "historic": true
+ },
+ {
+  "id": "old",
+  "file": "old2.webp",
+  "title": "Улица Советская, 2006",
+  "author": "Muad'Dib~commonswiki (предположительно)",
+  "source": "https://commons.wikimedia.org/wiki/File:Biysk_-_Sovetskaya_Street.JPG",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "historic": false
+ },
+ {
+  "id": "theatre",
+  "file": "theatre2.webp",
+  "title": "Народный дом на Советской, 2019",
+  "author": "KolotovkinaMarina",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B0%D1%80%D0%BE%D0%B4%D0%BD%D1%8B%D0%B9_%D0%B4%D0%BE%D0%BC%2C_2019.jpg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "historic": false
+ },
+ {
+  "id": "station",
+  "file": "station2.webp",
+  "title": "Станционные пути, 2011",
+  "author": "Игоревич",
+  "source": "https://commons.wikimedia.org/wiki/File:Train_station_Biysk.jpg",
+  "license": "Общественное достояние",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "historic": false
+ },
+ {
+  "id": "old",
+  "file": "old4.webp",
+  "title": "Панорама города с моста, 2008",
+  "author": "Takok (Русская Википедия)",
+  "source": "https://commons.wikimedia.org/wiki/File:Biysk_-_Panorama.jpg",
+  "license": "Общественное достояние",
+  "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "historic": false
+ },
+ {
+  "id": "cathedral",
+  "file": "cathedral3.webp",
+  "title": "Успенский собор, 2013",
+  "author": "Kraulinn",
+  "source": "https://commons.wikimedia.org/wiki/File:%D0%A3%D1%81%D0%BF%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%BA%D0%B0%D1%84%D0%B5%D0%B4%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9_%D1%81%D0%BE%D0%B1%D0%BE%D1%80_%28%D0%B3._%D0%91%D0%B8%D0%B9%D1%81%D0%BA%29-2.JPG",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "historic": false
+ },
+ {
+  "id": "river",
+  "file": "river2.webp",
+  "title": "Бия ниже Бийска, 2009",
+  "author": "Nemtsev",
+  "source": "https://commons.wikimedia.org/wiki/File:Biysk_river_down_to_AB.JPG",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "historic": false
+ }
+]

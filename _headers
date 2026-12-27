@@ -1,0 +1,9 @@
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+/city.wasm
+  Content-Type: application/wasm
+/codecs/*.wasm
+  Content-Type: application/wasm

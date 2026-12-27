@@ -1,1 +1,0 @@
-# egor-digital-portfolio
